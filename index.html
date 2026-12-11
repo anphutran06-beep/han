@@ -157,17 +157,6 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     </div>
   </section>
 
-  <section class="facts" aria-label="Hân đã sống được">
-    <div><b id="fy">20</b><span>năm</span></div>
-    <div><b id="fd">7.305</b><span>ngày</span></div>
-    <div><b id="fh">175.320</b><span>giờ đáng yêu</span></div>
-  </section>
-
-  <section class="letter">
-    <p>Hân ơi, 20 tuổi là một cột mốc thật đẹp đó. Cảm ơn Hân vì đã là một người bạn dễ thương, vui tính và luôn ở đây. Mong tuổi mới của Hân nhẹ nhàng, ấm áp và rực rỡ như chính Hân vậy.</p>
-    <p>Sinh nhật vui vẻ nhaaa! 🎂💕</p>
-  </section>
-
   <footer>Làm riêng tặng Hân · 12/12/2026</footer>
 </div>
 
@@ -195,10 +184,6 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       $('count').hidden = true; $('today').hidden = false;
       if (!celebrated){ celebrated = true; burst(160); }
     }
-    const ref = Math.max(now, BDAY);
-    const days = Math.floor((ref - BORN)/86400000);
-    $('fd').textContent = fmt(days);
-    $('fh').textContent = fmt(days*24);
   }
   tick(); setInterval(tick, 1000);
 
