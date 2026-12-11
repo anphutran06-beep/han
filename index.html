@@ -60,6 +60,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
   padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));transition:opacity .6s ease .5s}
 .gift.gone{opacity:0;pointer-events:none}
+.gift[hidden]{display:none}
 .gift h2{font-size:clamp(1.6rem,7vw,2.2rem);color:var(--pink-d)}
 .gift p{margin:0;font-weight:700;color:var(--ink-soft)}
 .box{width:min(220px,60vw);cursor:pointer;background:none;border:0;padding:0;box-shadow:none;animation:wiggle 1.6s ease-in-out infinite}
@@ -182,10 +183,9 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       $('s').textContent = pad(t%60);
     } else {
       $('count').hidden = true; $('today').hidden = false;
-      if (!celebrated){ celebrated = true; burst(160); }
+      if (!celebrated){ celebrated = true; if (gift.hidden || gift.classList.contains('gone')) burst(160); }
     }
   }
-  tick(); setInterval(tick, 1000);
 
   // Confetti
   const cv = $('fx'), cx = cv.getContext('2d');
@@ -278,6 +278,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     setTimeout(() => { gift.classList.add('gone'); document.documentElement.style.overflow = ''; }, 700);
     setTimeout(() => { gift.hidden = true; burst(100); }, 1400);
   });
+
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body></html>
