@@ -1,0 +1,298 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hân tròn 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+/* Layout: one centered card column — strawberry-milk pastel, cake in the middle as the interactive moment. Single deliberate light look. */
+:root{
+  --bg:#fff4f7; --bg2:#ffe3ec; --pink:#ff8fb1; --pink-d:#e2557f;
+  --mint:#bfeee0; --butter:#fff0b8; --lilac:#e4dcff; --ink:#5b2a3c; --ink-soft:#8a5a6b; --card:#ffffff;
+  --display:"Baloo 2","Quicksand",system-ui,sans-serif;
+  --body:"Quicksand",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(var(--bg2) 2px,transparent 2.5px);background-size:26px 26px}
+.wrap{max-width:640px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tag{display:inline-block;background:var(--card);border:2px dashed var(--pink);color:var(--pink-d);font-weight:700;padding:4px 14px;border-radius:999px;font-size:.85rem;letter-spacing:.04em}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.05;margin:6px 0 0;text-wrap:balance}
+h1 .name{color:var(--pink-d);display:block}
+.sub{color:var(--ink-soft);font-weight:600;margin:0}
+.count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cbox{background:var(--card);border-radius:18px;padding:10px 6px;min-width:70px;text-align:center;box-shadow:0 4px 0 var(--bg2)}
+.cbox b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1;color:var(--pink-d);font-variant-numeric:tabular-nums}
+.cbox span{font-size:.75rem;font-weight:700;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.today{font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--pink-d);text-align:center;margin:0}
+
+.stage{background:var(--card);border-radius:28px;padding:22px 16px 20px;text-align:center;box-shadow:0 8px 0 var(--bg2);position:relative}
+.stage p{margin:0;font-weight:600;color:var(--ink-soft)}
+svg.cake{width:100%;max-width:300px;height:auto;display:block;margin:4px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flame{transform-origin:center bottom;animation:flick .5s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
+.flame.out{opacity:0;transform:scale(.2) translateY(6px)}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}
+.smoke{opacity:0}
+.smoke.on{animation:smoke 1.4s ease-out forwards}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-28px)}}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button{font-family:var(--display);font-weight:700;font-size:1rem;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d);transition:transform .1s}
+button.alt{background:var(--butter);color:var(--ink);box-shadow:0 4px 0 #e8cf74}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-d)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+h2{font-family:var(--display);font-size:1.5rem;margin:0;text-align:center}
+.wishes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wish{border-radius:20px;padding:14px 16px;font-weight:600;min-width:0}
+.wish .ic{font-size:1.5rem;line-height:1;display:block;margin-bottom:6px}
+.wish:nth-child(4n+1){background:var(--bg2)} .wish:nth-child(4n+2){background:var(--mint)}
+.wish:nth-child(4n+3){background:var(--butter)} .wish:nth-child(4n+4){background:var(--lilac)}
+.facts{background:var(--card);border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.facts b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--pink-d);line-height:1.1;font-variant-numeric:tabular-nums}
+.facts span{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.letter{background:var(--card);border-radius:22px;padding:20px 22px;border:2px dashed var(--pink)}
+.letter p{margin:0 0 10px} .letter p:last-child{margin:0;text-align:right;font-family:var(--display);font-weight:700;color:var(--pink-d)}
+footer{text-align:center;color:var(--ink-soft);font-size:.85rem;font-weight:600}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.float{position:fixed;bottom:-40px;font-size:1.6rem;pointer-events:none;z-index:1;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:.2}}
+.gift{position:fixed;inset:0;z-index:30;background:var(--bg);background-image:radial-gradient(var(--bg2) 2px,transparent 2.5px);background-size:26px 26px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));transition:opacity .6s ease .5s}
+.gift.gone{opacity:0;pointer-events:none}
+.gift h2{font-size:clamp(1.6rem,7vw,2.2rem);color:var(--pink-d)}
+.gift p{margin:0;font-weight:700;color:var(--ink-soft)}
+.box{width:min(220px,60vw);cursor:pointer;background:none;border:0;padding:0;box-shadow:none;animation:wiggle 1.6s ease-in-out infinite}
+.box:active{transform:none;box-shadow:none}
+.box svg{width:100%;height:auto;display:block;overflow:visible}
+.lid{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.gift.open .lid{transform:translate(0,-90px) rotate(-18deg)}
+.gift.open .box{animation:none}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+.tap{display:inline-block;background:var(--pink);color:#fff;padding:8px 18px;border-radius:999px;font-family:var(--display);font-weight:700;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.box,.tap{animation:none}}
+@media (max-width:420px){.wishes{grid-template-columns:1fr}.cbox{min-width:62px}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}.float{display:none}}
+</style>
+
+</head><body style="margin:0">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="gift" id="gift" hidden>
+  <h2>Hân ơi, có quà nè! 🎀</h2>
+  <button class="box" id="openGift" type="button" aria-label="Mở hộp quà">
+    <svg viewBox="0 0 200 190">
+      <rect x="22" y="78" width="156" height="104" rx="12" fill="#ffb3c8"/>
+      <rect x="88" y="78" width="24" height="104" fill="#ff6f9c"/>
+      <g fill="#fff" opacity=".7"><circle cx="50" cy="110" r="6"/><circle cx="150" cy="150" r="6"/><circle cx="56" cy="160" r="4"/><circle cx="145" cy="102" r="4"/></g>
+      <g class="lid">
+        <rect x="12" y="52" width="176" height="34" rx="10" fill="#ff8fb1"/>
+        <rect x="88" y="52" width="24" height="34" fill="#e2557f"/>
+        <path d="M100 52 C70 10 40 30 62 50 Z" fill="#e2557f"/>
+        <path d="M100 52 C130 10 160 30 138 50 Z" fill="#e2557f"/>
+        <circle cx="100" cy="50" r="10" fill="#ff6f9c"/>
+      </g>
+    </svg>
+  </button>
+  <span class="tap">Chạm vào hộp quà để mở 💝</span>
+  <p>Nhớ bật tiếng nha 🔊</p>
+</div>
+<div class="wrap">
+  <header>
+    <span class="tag">12 · 12 · 2006 → 12 · 12 · 2026</span>
+    <h1>Chúc mừng sinh nhật <span class="name">Nguyễn Ngọc Hân 🎀</span></h1>
+    <p class="sub">Tròn 20 tuổi rồi nha, cô bé ơi ✨</p>
+  </header>
+
+  <section aria-live="polite">
+    <p class="today" id="static">🎂 Thứ Bảy, ngày 12 tháng 12 🎂</p>
+    <div class="count" id="count" hidden>
+      <div class="cbox"><b id="d">0</b><span>ngày</span></div>
+      <div class="cbox"><b id="h">00</b><span>giờ</span></div>
+      <div class="cbox"><b id="m">00</b><span>phút</span></div>
+      <div class="cbox"><b id="s">00</b><span>giây</span></div>
+    </div>
+    <p class="today" id="today" hidden>🎉 Hôm nay là sinh nhật Hân! 🎉</p>
+  </section>
+
+  <section class="stage">
+    <p id="hint">Ước một điều đi, rồi chạm vào bánh để thổi nến nhé 🕯️</p>
+    <svg class="cake" id="cake" viewBox="0 0 300 260" role="button" tabindex="0" aria-label="Bánh sinh nhật, chạm để thổi nến">
+      <ellipse cx="150" cy="238" rx="128" ry="14" fill="#ffd6e2"/>
+      <!-- bottom tier -->
+      <rect x="40" y="160" width="220" height="74" rx="18" fill="#ffb3c8"/>
+      <path d="M40 178 q18 22 36 0 q18 22 36 0 q18 22 36 0 q18 22 36 0 q18 22 36 0 q18 22 36 0 v-10 h-220z" fill="#fff"/>
+      <g fill="#ff6f9c"><circle cx="70" cy="212" r="5"/><circle cx="120" cy="220" r="5"/><circle cx="175" cy="212" r="5"/><circle cx="228" cy="220" r="5"/></g>
+      <!-- top tier -->
+      <rect x="78" y="106" width="144" height="60" rx="16" fill="#fff0b8"/>
+      <path d="M78 122 q12 16 24 0 q12 16 24 0 q12 16 24 0 q12 16 24 0 q12 16 24 0 q12 16 24 0 v-8 h-144z" fill="#ffffff"/>
+      <g fill="#8fd9c2"><circle cx="100" cy="146" r="4"/><circle cx="135" cy="150" r="4"/><circle cx="168" cy="146" r="4"/><circle cx="200" cy="150" r="4"/></g>
+      <!-- strawberry -->
+      <circle cx="222" cy="104" r="9" fill="#ff5f87"/><path d="M216 96 l6 4 l6 -4 l-6 -2z" fill="#5fbf8f"/>
+      <!-- number candles 2 and 0 -->
+      <text x="112" y="104" font-family="Baloo 2, Quicksand, sans-serif" font-weight="800" font-size="60" fill="#c9b8ff" stroke="#fff" stroke-width="3" paint-order="stroke">2</text>
+      <text x="148" y="104" font-family="Baloo 2, Quicksand, sans-serif" font-weight="800" font-size="60" fill="#8fd9c2" stroke="#fff" stroke-width="3" paint-order="stroke">0</text>
+      <line x1="127" y1="58" x2="127" y2="48" stroke="#5b2a3c" stroke-width="2"/>
+      <line x1="163" y1="58" x2="163" y2="48" stroke="#5b2a3c" stroke-width="2"/>
+      <g class="flame" style="transform-box:fill-box"><path d="M127 48 c-8 -10 -2 -20 0 -26 c2 6 8 16 0 26z" fill="#ffb347"/><path d="M127 46 c-3 -5 -1 -10 0 -13 c1 3 3 8 0 13z" fill="#fff3a6"/></g>
+      <g class="flame" style="transform-box:fill-box"><path d="M163 48 c-8 -10 -2 -20 0 -26 c2 6 8 16 0 26z" fill="#ffb347"/><path d="M163 46 c-3 -5 -1 -10 0 -13 c1 3 3 8 0 13z" fill="#fff3a6"/></g>
+      <g class="smoke" style="transform-box:fill-box"><circle cx="127" cy="38" r="5" fill="#d9cfd3"/><circle cx="131" cy="28" r="4" fill="#e6dfe2"/></g>
+      <g class="smoke" style="transform-box:fill-box"><circle cx="163" cy="38" r="5" fill="#d9cfd3"/><circle cx="159" cy="28" r="4" fill="#e6dfe2"/></g>
+    </svg>
+    <div class="btns">
+      <button id="sing" type="button">🎵 Hát mừng sinh nhật</button>
+      <button id="relight" class="alt" type="button">🕯️ Thắp lại nến</button>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2>Chúc Hân tuổi 20…</h2>
+    <div class="wishes">
+      <div class="wish"><span class="ic">🌷</span>Luôn xinh đẹp, cười thật nhiều và hông bao giờ phải buồn lâu.</div>
+      <div class="wish"><span class="ic">📚</span>Học hành suôn sẻ, deadline nào cũng qua nhẹ tênh, điểm cao vút.</div>
+      <div class="wish"><span class="ic">🍓</span>Ăn hoài không mập, trà sữa lúc nào cũng full topping.</div>
+      <div class="wish"><span class="ic">💖</span>Được thương thật nhiều, và gặp toàn người tử tế.</div>
+      <div class="wish"><span class="ic">✈️</span>Đi thật nhiều nơi xinh, chụp thật nhiều ảnh đẹp.</div>
+      <div class="wish"><span class="ic">🌟</span>Mọi điều ước hôm nay đều thành sự thật hết nha!</div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Hân đã sống được">
+    <div><b id="fy">20</b><span>năm</span></div>
+    <div><b id="fd">7.305</b><span>ngày</span></div>
+    <div><b id="fh">175.320</b><span>giờ đáng yêu</span></div>
+  </section>
+
+  <section class="letter">
+    <p>Hân ơi, 20 tuổi là một cột mốc thật đẹp đó. Cảm ơn Hân vì đã là một người bạn dễ thương, vui tính và luôn ở đây. Mong tuổi mới của Hân nhẹ nhàng, ấm áp và rực rỡ như chính Hân vậy.</p>
+    <p>Sinh nhật vui vẻ nhaaa! 🎂💕</p>
+  </section>
+
+  <footer>Làm riêng tặng Hân · 12/12/2026</footer>
+</div>
+
+<script>
+(function(){
+  // Birthday: 12/12/2026 00:00 Vietnam time (UTC+7)
+  const BDAY = Date.UTC(2026,11,11,17,0,0);
+  const BORN = Date.UTC(2006,11,11,17,0,0);
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  const fmt = n => n.toLocaleString('vi-VN');
+  let celebrated = false;
+
+  $('static').hidden = true;
+  function tick(){
+    const now = Date.now(), diff = BDAY - now;
+    if (diff > 0){
+      $('count').hidden = false;
+      const t = Math.floor(diff/1000);
+      $('d').textContent = Math.floor(t/86400);
+      $('h').textContent = pad(Math.floor(t%86400/3600));
+      $('m').textContent = pad(Math.floor(t%3600/60));
+      $('s').textContent = pad(t%60);
+    } else {
+      $('count').hidden = true; $('today').hidden = false;
+      if (!celebrated){ celebrated = true; burst(160); }
+    }
+    const ref = Math.max(now, BDAY);
+    const days = Math.floor((ref - BORN)/86400000);
+    $('fd').textContent = fmt(days);
+    $('fh').textContent = fmt(days*24);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Confetti
+  const cv = $('fx'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors = ['#ff8fb1','#ffd36e','#8fd9c2','#c9b8ff','#ff6f9c','#9fd3ff'];
+  let parts = [], running = false;
+  function size(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+  size(); addEventListener('resize', size);
+  function burst(n){
+    if (reduce) return;
+    for (let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,
+      r:Math.random()*6+4,c:colors[i%colors.length],a:Math.random()*6,va:(Math.random()-.5)*.3,heart:Math.random()<.3,life:0});
+    if (!running){ running = true; requestAnimationFrame(loop); }
+  }
+  function heart(x,y,s){ cx.beginPath(); cx.moveTo(x,y+s*.3); cx.bezierCurveTo(x,y,x-s,y,x-s,y+s*.35); cx.bezierCurveTo(x-s,y+s*.8,x,y+s,x,y+s*1.2); cx.bezierCurveTo(x,y+s,x+s,y+s*.8,x+s,y+s*.35); cx.bezierCurveTo(x+s,y,x,y,x,y+s*.3); cx.fill(); }
+  function loop(){
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    parts = parts.filter(p => p.y < innerHeight+30 && p.life < 400);
+    for (const p of parts){
+      p.life++; p.vy += .28; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      cx.fillStyle = p.c; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a);
+      if (p.heart) heart(0,-p.r/2,p.r*.8); else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);
+      cx.restore();
+    }
+    if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+
+  // Floating balloons & hearts
+  const floaters = ['🎈','💗','🎀','🌸','🎈','✨'];
+  function floatOne(){
+    if (reduce || document.hidden) return;
+    const e = document.createElement('span'); e.className = 'float';
+    e.textContent = floaters[Math.floor(Math.random()*floaters.length)];
+    e.style.left = Math.random()*92 + 'vw';
+    e.style.animationDuration = (8 + Math.random()*6) + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 15000);
+  }
+  for (let i=0;i<4;i++) setTimeout(floatOne, i*700);
+  setInterval(floatOne, 2200);
+
+  // Candles
+  const flames = document.querySelectorAll('.flame'), smokes = document.querySelectorAll('.smoke');
+  let lit = true;
+  function blow(){
+    if (!lit) { burst(60); return; }
+    lit = false;
+    flames.forEach(f => f.classList.add('out'));
+    smokes.forEach(s => { s.classList.remove('on'); void s.getBBox(); s.classList.add('on'); });
+    $('hint').textContent = 'Yayyy! Điều ước sẽ thành sự thật thôi 💫';
+    burst(140);
+  }
+  function relight(){ lit = true; flames.forEach(f => f.classList.remove('out')); smokes.forEach(s => s.classList.remove('on'));
+    $('hint').textContent = 'Ước một điều đi, rồi chạm vào bánh để thổi nến nhé 🕯️'; }
+  $('cake').addEventListener('click', blow);
+  $('cake').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); blow(); } });
+  $('relight').addEventListener('click', relight);
+
+  // Happy Birthday tune (music-box style)
+  let ac, playing = false;
+  const N = {G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
+  const song = [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
+                ['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
+                ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],
+                ['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
+  function playSong(){
+    if (playing) return;
+    try { ac = ac || new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ return; }
+    ac.resume(); playing = true;
+    const beat = .42; let t = ac.currentTime + .05;
+    for (const [n,d] of song){
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = N[n];
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.25,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+d*beat*.95);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d*beat);
+      t += d*beat;
+    }
+    burst(80);
+    setTimeout(() => { playing = false; burst(120); }, (t-ac.currentTime)*1000);
+  }
+  $('sing').addEventListener('click', playSong);
+
+  // Gift intro
+  const gift = $('gift');
+  gift.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  $('openGift').addEventListener('click', () => {
+    if (gift.classList.contains('open')) return;
+    gift.classList.add('open');
+    burst(180); playSong();
+    setTimeout(() => { gift.classList.add('gone'); document.documentElement.style.overflow = ''; }, 700);
+    setTimeout(() => { gift.hidden = true; burst(100); }, 1400);
+  });
+})();
+</script>
+</body></html>
